@@ -2,7 +2,7 @@
 
 A layered **Spring Boot 4** REST API (with a lightweight built-in web UI) for managing student accounts, profiles, course catalogs, and course enrollments — secured with **stateless JWT authentication**, **role-based access control**, and **object-level ownership enforcement**.
 
-> **Live Demo:** https://<your-render-app>.onrender.com  
+> **Live Demo:** https://scms-portal-vlfw.onrender.com/
 > *(Hosted on Render's free tier + Neon PostgreSQL — first request after 15 minutes of inactivity may take ~45 seconds to wake up.)*
 
 ---
