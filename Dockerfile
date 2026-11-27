@@ -1,10 +1,12 @@
 # Stage 1: Build the JAR with Maven and Java 25
 FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
-COPY pom.xml .
-RUN mvn dependency:go-offline -B
+COPY pom.xml docker-settings.xml ./
 COPY src ./src
-RUN mvn clean package -DskipTests -B
+RUN mvn -s docker-settings.xml clean package -DskipTests -B \
+    -Dmaven.artifact.threads=2 -Daether.connector.http.retryHandler.count=6 \
+ || mvn clean package -DskipTests -B \
+    -Dmaven.artifact.threads=1 -Daether.connector.http.retryHandler.count=6
 
 # Stage 2: Run the JAR using a lightweight Java 25 JRE
 FROM eclipse-temurin:25-jre
