@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCMS — Student Course Management</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <h1>SCMS Portal</h1>
+        <div id="userBar" class="hidden">
+            <span id="userBadge"></span>
+            <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="alertBox" class="alert hidden"></div>
+
+        <!-- Auth Section -->
+        <section id="authSection" class="grid-2">
+            <div class="card">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <label>Email
+                        <input type="email" id="loginEmail" required placeholder="alice@example.com">
+                    </label>
+                    <label>Password
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                    </label>
+                    <button type="submit" class="btn">Sign In</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Register (Student)</h2>
+                <form id="registerForm">
+                    <label>Email
+                        <input type="email" id="regEmail" required placeholder="newstudent@example.com">
+                    </label>
+                    <label>Password (min 8 chars)
+                        <input type="password" id="regPassword" minlength="8" required placeholder="••••••••">
+                    </label>
+                    <button type="submit" class="btn">Create Account</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="hidden">
+            <div class="card">
+                <h2 id="welcomeHeading">Welcome!</h2>
+                <p id="welcomeSubtext" class="muted"></p>
+            </div>
+
+            <!-- Student Profile (STUDENT only) -->
+            <div id="studentProfileCard" class="card hidden">
+                <h2 id="profileTitle">My Student Profile</h2>
+                <form id="profileForm" class="grid-3">
+                    <label>Full Name
+                        <input type="text" id="profName" required placeholder="Alice Johnson">
+                    </label>
+                    <label>Department
+                        <input type="text" id="profDept" required placeholder="Computer Science">
+                    </label>
+                    <label>Year (1–6)
+                        <input type="number" id="profYear" min="1" max="6" required placeholder="2">
+                    </label>
+                    <div class="form-actions">
+                        <button type="submit" id="profileSubmitBtn" class="btn">Save Profile</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- My Enrollments (STUDENT only) -->
+            <div id="enrollmentsCard" class="card hidden">
+                <h2>My Enrollments</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Course Name</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="enrollmentsBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Admin: Create / Edit Course (ADMIN only) -->
+            <div id="adminCourseCard" class="card hidden">
+                <h2 id="courseFormTitle">Create New Course</h2>
+                <form id="courseForm" class="grid-3">
+                    <label>Course Code
+                        <input type="text" id="courseCodeInput" required placeholder="CS202">
+                    </label>
+                    <label>Course Name
+                        <input type="text" id="courseNameInput" required placeholder="Data Structures">
+                    </label>
+                    <label>Credits (1–10)
+                        <input type="number" id="courseCreditsInput" min="1" max="10" required placeholder="4">
+                    </label>
+                    <label>Capacity (min 1)
+                        <input type="number" id="courseCapacityInput" min="1" required placeholder="30">
+                    </label>
+                    <div class="form-actions btn-group">
+                        <button type="submit" id="courseSubmitBtn" class="btn">Create Course</button>
+                        <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Course Catalog (Student & Admin) -->
+            <div class="card">
+                <h2>Course Catalog</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Course Name</th>
+                            <th>Credits</th>
+                            <th>Capacity</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coursesBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Admin: Selected Course Roster (ADMIN only) -->
+            <div id="rosterCard" class="card hidden">
+                <h2 id="rosterTitle">Course Roster</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Enrolled Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rosterBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Admin: All Students Directory (ADMIN only) -->
+            <div id="adminStudentsCard" class="card hidden">
+                <h2>All Students</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminStudentsBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
